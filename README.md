@@ -1,46 +1,30 @@
-# SmartPlayer: MCTS con Heurística de Distancia Virtual
+# Hex AI
 
-## Estrategia General
+IA competitiva para el juego de Hex que implementa un algoritmo de búsqueda MCTS (Monte Carlo Tree Search) con heurística de distancia virtual.
 
-**SmartPlayer** es una IA competitiva para Hex que implementa una arquitectura de **4 capas de razonamiento**:
+## Descripción
 
-1. **Tácticas inmediatas** (< 1ms): Detecta victorias propias y bloquea amenazas rivales
-2. **Apertura** (0ms): Juega el centro en primer movimiento (óptimo teórico)
-3. **Heurística de candidatas** (~1s): Reduce búsqueda de ~121 a ~25 movimientos usando evaluación de puentes
-4. **PUCT-MCTS paralelo** (~4s): Búsqueda exhaustiva con 10 threads explorador, selección basada en Upper Confidence Bounds
+Este proyecto implementa un jugador automático inteligente para Hex, un juego de estrategia abstracta donde dos jugadores intentan conectar lados opuestos del tablero. La IA utiliza técnicas avanzadas de búsqueda y evaluación para tomar decisiones óptimas.
 
-## Evaluación Heurística: Distancia Virtual
+## Tecnologías
 
-La función `evaluate_position()` usa **Dijkstra + análisis de puentes**:
+- **Python 3.10+**
+- **Librería estándar** (sin dependencias externas)
+- **Paralelismo**: threading y concurrent.futures
 
-- **Puente**: Dos piedras adyacentes que garantizan conexión (el rival no puede bloquear ambas)
-- **Costo de movimientos**:
-  - Piedra propia → piedra propia: 0 (gratis)
-  - Piedra propia → puente partner: 0.5 (garantizado)
-  - Piedra → celda vacía: 1 (costo normal)
-  - Celda vacía → celda vacía: 2 (dos movimientos)
-  
-**Métrica final**: `opp_distance - my_distance`. Valor positivo = favorable.
+## Estructura del Proyecto
 
-## Paralelismo
+```
+Hex_AI/
+├── Kevin_Torres_Perera/
+│   ├── board.py          # Implementación del tablero de Hex
+│   ├── player.py         # Clase base para jugadores
+│   └──  solution.py      # IA SmartPlayer con MCTS
+├── README.md             # Este archivo
+```
 
-- **10 workers MCTS** ejecutan simultáneamente en el árbol compartido
-- **Tiempo límite**: 4.7 segundos (< 5s requerido)
-- **Sincronización**: Thread-safe con locks en nodos del árbol
+## Requisitos
 
-## Compatibilidad
-
-- ✅ Hereda correctamente de `Player`
-- ✅ Implementa `play(board: HexBoard) -> tuple`
-- ✅ Usa solo métodos especificados: `clone()`, `place_piece()`, `check_connection()`, `board[r][c]`, `size`
-- ✅ Sin dependencias externas (solo stdlib)
-- ✅ Sin acceso a archivos ni internet
-- ✅ Sin estado global que afecte partidas subsiguientes
-
-## Rendimiento
-
-En benchmark contra referencia HexMaster:
-- **Tablero 7x7**: Paridad (2-2)
-- **Tablero 9x9**: Paridad (2-2)
-- **Conclusión**: Fuerza equivalente, heurística superior
+- Python 3.10+
+- Sin dependencias externas (usa solo la librería estándar)
 
