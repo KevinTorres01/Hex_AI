@@ -1,6 +1,6 @@
 # Hex AI
 
-IA competitiva para el juego de Hex que implementa un algoritmo de búsqueda MCTS (Monte Carlo Tree Search) con heurística de distancia virtual.
+IA para el juego de Hex que implementa un algoritmo de búsqueda MCTS (Monte Carlo Tree Search) con heurística de distancia virtual y heuristica de puentes.
 
 ## Descripción
 
